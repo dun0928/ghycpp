@@ -1,0 +1,44 @@
+[
+{
+  "directory": "C:/Users/SZY/Desktop/dhteachmecpp/ghycpp/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -IC:/Users/SZY/Desktop/dhteachmecpp/ghycpp/include -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g -std=gnu++17 -o CMakeFiles\\ghycpp.dir\\main.cpp.obj -c C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\main.cpp",
+  "file": "C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\main.cpp",
+  "output": "CMakeFiles\\ghycpp.dir\\main.cpp.obj"
+},
+{
+  "directory": "C:/Users/SZY/Desktop/dhteachmecpp/ghycpp/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -IC:/Users/SZY/Desktop/dhteachmecpp/ghycpp/include -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g -std=gnu++17 -o CMakeFiles\\ghycpp.dir\\src\\Book.cpp.obj -c C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\src\\Book.cpp",
+  "file": "C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\src\\Book.cpp",
+  "output": "CMakeFiles\\ghycpp.dir\\src\\Book.cpp.obj"
+},
+{
+  "directory": "C:/Users/SZY/Desktop/dhteachmecpp/ghycpp/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -IC:/Users/SZY/Desktop/dhteachmecpp/ghycpp/include -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g -std=gnu++17 -o CMakeFiles\\ghycpp.dir\\src\\Guest.cpp.obj -c C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\src\\Guest.cpp",
+  "file": "C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\src\\Guest.cpp",
+  "output": "CMakeFiles\\ghycpp.dir\\src\\Guest.cpp.obj"
+},
+{
+  "directory": "C:/Users/SZY/Desktop/dhteachmecpp/ghycpp/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -IC:/Users/SZY/Desktop/dhteachmecpp/ghycpp/include -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g -std=gnu++17 -o CMakeFiles\\ghycpp.dir\\src\\Librarian.cpp.obj -c C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\src\\Librarian.cpp",
+  "file": "C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\src\\Librarian.cpp",
+  "output": "CMakeFiles\\ghycpp.dir\\src\\Librarian.cpp.obj"
+},
+{
+  "directory": "C:/Users/SZY/Desktop/dhteachmecpp/ghycpp/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -IC:/Users/SZY/Desktop/dhteachmecpp/ghycpp/include -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g -std=gnu++17 -o CMakeFiles\\ghycpp.dir\\src\\Library.cpp.obj -c C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\src\\Library.cpp",
+  "file": "C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\src\\Library.cpp",
+  "output": "CMakeFiles\\ghycpp.dir\\src\\Library.cpp.obj"
+},
+{
+  "directory": "C:/Users/SZY/Desktop/dhteachmecpp/ghycpp/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -IC:/Users/SZY/Desktop/dhteachmecpp/ghycpp/include -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g -std=gnu++17 -o CMakeFiles\\ghycpp.dir\\src\\Member.cpp.obj -c C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\src\\Member.cpp",
+  "file": "C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\src\\Member.cpp",
+  "output": "CMakeFiles\\ghycpp.dir\\src\\Member.cpp.obj"
+},
+{
+  "directory": "C:/Users/SZY/Desktop/dhteachmecpp/ghycpp/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -IC:/Users/SZY/Desktop/dhteachmecpp/ghycpp/include -DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g -std=gnu++17 -o CMakeFiles\\ghycpp.dir\\src\\Person.cpp.obj -c C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\src\\Person.cpp",
+  "file": "C:\\Users\\SZY\\Desktop\\dhteachmecpp\\ghycpp\\src\\Person.cpp",
+  "output": "CMakeFiles\\ghycpp.dir\\src\\Person.cpp.obj"
+}
+]

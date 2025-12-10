@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.5)
+project(ghycpp_library_demo CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include_directories(${CMAKE_SOURCE_DIR}/include)
+
+file(GLOB SRC
+    "${CMAKE_SOURCE_DIR}/*.cpp"
+    "${CMAKE_SOURCE_DIR}/src/*.cpp"
+)
+
+add_executable(ghycpp ${SRC})
