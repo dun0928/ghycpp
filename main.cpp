@@ -86,13 +86,14 @@ int main() {
 						if (lib.addBook(Book(id, title, author, cat, copies))) std::cout << "添加成功\n"; else std::cout << "添加失败\n";
 					} catch (const std::runtime_error &e) { std::cout << "警告: " << e.what() << "\n"; }
 				} else if (a == "2") { lib.listAllBooks(); }
-				else if (a == "3") {
-					try { int id = readInt("要删除的图书 id: "); if (lib.removeBook(id)) std::cout << "删除成功\n"; else std::cout << "删除失败（不存在或有未归还副本）\n"; }
-					catch (const std::runtime_error &e) { std::cout << "警告: " << e.what() << "\n"; }
-				} else if (a == "4") {
+				else if (a == "4") {
 					auto members = lib.listMembers();
-					if (members.empty()) std::cout << "无会员\n";
-					else for (auto &m : members) std::cout << m->id() << ": " << m->name() << " <" << m->email() << ">\n";
+					if (members.empty()) {
+						std::cout << "无会员\n";
+					} else {
+						std::cout << "ID\t姓名\tEmail\n";
+						for (auto &m : members) std::cout << m->id() << '\t' << m->name() << '\t' << m->email() << "\n";
+					}
 				} else if (a == "5") {
 					try { int id = readInt("要删除的会员 id: "); if (lib.removeUser(id)) std::cout << "删除成功\n"; else std::cout << "删除失败（不存在或有未归还图书）\n"; }
 					catch (const std::runtime_error &e) { std::cout << "警告: " << e.what() << "\n"; }
@@ -105,7 +106,12 @@ int main() {
 						if (sub == "1") res = lib.searchByTitle(kw);
 						else if (sub == "2") res = lib.searchByAuthor(kw);
 						else res = lib.searchByCategory(kw);
-						for (auto &b : res) std::cout << b.id() << ": " << b.title() << " - " << b.author() << " (" << b.category() << ")\n";
+						if (res.empty()) {
+							std::cout << "未查询到该图书的信息\n";
+						} else {
+							std::cout << "ID\t书名\t作者\t类型\t可用/总数\n";
+							for (auto &b : res) std::cout << b.id() << '\t' << b.title() << '\t' << b.author() << '\t' << b.category() << '\t' << b.availableCopies() << '/' << b.totalCopies() << "\n";
+						}
 					} catch (const std::runtime_error &e) { std::cout << "警告: " << e.what() << "\n"; }
 				} else if (a == "7") {
 					auto recs = lib.listBorrowed();
@@ -199,8 +205,12 @@ int main() {
 							} else if (mop == "4") {
 								try {
 									std::cout << "按 (1) 书名 (2) 作者 (3) 类型: "; std::string sub = readNonEmptyLine(""); std::string kw = readNonEmptyLine("关键字: "); std::vector<Book> res;
-									if (sub=="1") res = lib.searchByTitle(kw); else if (sub=="2") res = lib.searchByAuthor(kw); else res = lib.searchByCategory(kw);
-									for (auto &b:res) std::cout<<b.id()<<": "<<b.title()<<" - "<<b.author()<<" ("<<b.category()<<")\n";
+										if (sub=="1") res = lib.searchByTitle(kw); else if (sub=="2") res = lib.searchByAuthor(kw); else res = lib.searchByCategory(kw);
+										if (res.empty()) { std::cout << "未查询到该图书的信息\n"; }
+										else {
+											std::cout << "ID\t书名\t作者\t类型\t可用/总数\n";
+											for (auto &b:res) std::cout<<b.id()<<'\t'<<b.title()<<'\t'<<b.author()<<'\t'<<b.category()<<'\t'<<b.availableCopies()<<'/'<<b.totalCopies()<<"\n";
+										}
 								} catch (const std::runtime_error &e) { std::cout << "警告: " << e.what() << "\n"; }
 							} else if (mop == "5") {
 								bool any=false;
@@ -231,7 +241,7 @@ int main() {
 			// guest
 			std::cout << "以访客身份登录。\n";
 			while (true) {
-				std::cout << "\n--- 访客菜单 ---\n1. 查看所有图书 2. 搜索图书 3. 显示所有已借图书及归还日期 0. 返回\n";
+				std::cout << "\n--- 访客菜单 ---\n1. 查看所有图书 2. 搜索图书  0. 返回\n";
 				std::string g = readLine("选择: ");
 				if (g=="0") break;
 				if (g=="1") {
@@ -240,18 +250,22 @@ int main() {
 					try {
 						std::cout << "按 (1) 书名 (2) 作者 (3) 类型: "; std::string sub = readNonEmptyLine(""); std::string kw = readNonEmptyLine("关键字: "); std::vector<Book> res;
 						if (sub=="1") res = lib.searchByTitle(kw); else if (sub=="2") res = lib.searchByAuthor(kw); else res = lib.searchByCategory(kw);
-						for (auto &b:res) std::cout<<b.id()<<": "<<b.title()<<" - "<<b.author()<<" ("<<b.category()<<")\n";
+						if (res.empty()) { std::cout << "未查询到该图书的信息\n"; }
+						else {
+							std::cout << "ID\t书名\t作者\t类型\t可用/总数\n";
+							for (auto &b:res) std::cout<<b.id()<<'\t'<<b.title()<<'\t'<<b.author()<<'\t'<<b.category()<<'\t'<<b.availableCopies()<<'/'<<b.totalCopies()<<"\n";
+						}
 					} catch (const std::runtime_error &e) { std::cout << "警告: " << e.what() << "\n"; }
-				} else if (g=="3") {
-					auto recs = lib.listBorrowed();
-					if (recs.empty()) std::cout << "当前没有借出书籍\n";
-					else for (const auto &r:recs) {
-						std::time_t due=r.dueTime; std::tm tm{}; localtime_s(&tm,&due); char buf[64]; std::strftime(buf,sizeof(buf),"%Y-%m-%d",&tm);
-						std::cout<<"书 id="<<r.bookId<<" 借出者 id="<<r.memberId<<" 到期: "<<buf;
-						auto now=std::time(nullptr);
-						if (now>r.dueTime){ long days=(long)std::ceil(double(now-r.dueTime)/86400.0); std::cout<<" (逾期 "<<days<<" 天, 罚款: "<<(days*lib.finePerDay())<<")"; }
-						std::cout<<"\n";
-					}
+				// } else if (g=="3") {
+				// 	auto recs = lib.listBorrowed();
+				// 	if (recs.empty()) std::cout << "当前没有借出书籍\n";
+				// 	else for (const auto &r:recs) {
+				// 		std::time_t due=r.dueTime; std::tm tm{}; localtime_s(&tm,&due); char buf[64]; std::strftime(buf,sizeof(buf),"%Y-%m-%d",&tm);
+				// 		std::cout<<"书 id="<<r.bookId<<" 借出者 id="<<r.memberId<<" 到期: "<<buf;
+				// 		auto now=std::time(nullptr);
+				// 		if (now>r.dueTime){ long days=(long)std::ceil(double(now-r.dueTime)/86400.0); std::cout<<" (逾期 "<<days<<" 天, 罚款: "<<(days*lib.finePerDay())<<")"; }
+				// 		std::cout<<"\n";
+				// 	}
 				} else std::cout<<"未知选项\n";
 			}
 		} else {

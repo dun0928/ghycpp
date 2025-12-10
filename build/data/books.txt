@@ -1,0 +1,3 @@
+1|nihao|szy|nature|3|1
+2|wangchuqin|ghy|sports|2|2
+32|gege|ghy|sports|1|1

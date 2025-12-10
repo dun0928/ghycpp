@@ -1,9 +1,12 @@
 # ninja log v6
 18	547	7869832669853312	CMakeFiles/ghycpp.dir/src/Book.cpp.obj	7070999be9cfec1
 22	533	7869807573561211	CMakeFiles/ghycpp.dir/src/Guest.cpp.obj	936dd9746c51a6ec
-9	457	7869808161256646	CMakeFiles/ghycpp.dir/src/Member.cpp.obj	5dcbe5c6a43a794d
-9	810	7870405959687563	CMakeFiles/ghycpp.dir/main.cpp.obj	40dc3c74bfcb9d20
+24	430	7870426062086344	CMakeFiles/ghycpp.dir/src/Member.cpp.obj	5dcbe5c6a43a794d
+6	850	7870427848275544	CMakeFiles/ghycpp.dir/main.cpp.obj	40dc3c74bfcb9d20
 31	561	7869807573651529	CMakeFiles/ghycpp.dir/src/Librarian.cpp.obj	970fb57f39fc972
 60	564	7869807573947245	CMakeFiles/ghycpp.dir/src/Person.cpp.obj	c337742ccdeff575
-19	1319	7870405959780446	CMakeFiles/ghycpp.dir/src/Library.cpp.obj	f6e54b1f1f041d4d
-1320	1765	7870405972787840	ghycpp.exe	f0b4e9a4fdb1e19e
+17	1372	7870426062021246	CMakeFiles/ghycpp.dir/src/Library.cpp.obj	f6e54b1f1f041d4d
+1373	1839	7870426075577079	ghycpp.exe	f0b4e9a4fdb1e19e
+12	647	7870428230184584	ghycpp.exe	f0b4e9a4fdb1e19e
+11	825	7870434562105474	CMakeFiles/ghycpp.dir/main.cpp.obj	40dc3c74bfcb9d20
+826	1346	7870434570248829	ghycpp.exe	f0b4e9a4fdb1e19e
